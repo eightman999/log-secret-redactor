@@ -1,3 +1,7 @@
+// Approach: read each whole input file as UTF-8, then apply three masking
+// passes in a fixed order — keys, then emails, then card numbers. Each pass
+// is gated by a presence pre-check on its trigger characters so it is skipped
+// when they are absent. The sanitized text is written to the matching .out file.
 import fs from "node:fs";
 const I = process.env.MAKEFUN_INPUT_DIR || "/input";
 const O = process.env.MAKEFUN_OUTPUT_DIR || "/output";
